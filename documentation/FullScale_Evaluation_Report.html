@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Full-Scale Evaluation Report</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Full-Scale Evaluation Report</h1>
+</header>
+<h1 id="full-scale-evaluation-report-11.2m-corpus">Full-Scale Evaluation
+Report (11.2M Corpus)</h1>
+<p><strong>Source notebook:</strong>
+<code>final-evaluation-nb/Evaluated_FullScale_Inference_11_2M.ipynb</code><br />
+<strong>Date evaluated:</strong> July 2026<br />
+<strong>Platform:</strong> Google Colab (CUDA GPU)</p>
+<hr />
+<h2 id="executive-summary">Executive Summary</h2>
+<p>This pipeline processed <strong>11,201,000</strong> log rows
+end-to-end:</p>
+<ol type="1">
+<li>Labeled raw features from Google Drive
+(<code>final_processed_df0.csv</code>)</li>
+<li>Trained <strong>Tabular-BERT</strong>, <strong>ResidualMLP</strong>,
+and <strong>LightGBM</strong> on the <strong>full corpus</strong> (no
+200k subsampling)</li>
+<li>Built a <strong>learned-weight ensemble</strong> (LGBM + BERT +
+MLP)</li>
+<li>Scored all <strong>11.2M rows</strong> via chunked inference</li>
+</ol>
+<p><strong>Best malicious recall on test set:</strong> Ensemble
+<strong>98.15%</strong><br />
+<strong>Best malicious F1 on test set:</strong> Tabular-BERT
+<strong>0.9555</strong><br />
+<strong>Fastest inference:</strong> LightGBM <strong>0.0043
+ms/sample</strong></p>
+<hr />
+<h2 id="dataset">Dataset</h2>
+<table>
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 53%" />
+</colgroup>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw input</td>
+<td><code>/content/drive/MyDrive/final_processed_df0.csv</code></td>
+</tr>
+<tr>
+<td>Raw shape</td>
+<td>11,201,000 rows × 53 columns</td>
+</tr>
+<tr>
+<td>Labeled cache</td>
+<td><code>/content/df_labeled_optimized.csv</code></td>
+</tr>
+<tr>
+<td>Model-ready <code>z</code></td>
+<td>11,201,000 rows × <strong>40 columns</strong> (39 features +
+<code>label</code>)</td>
+</tr>
+<tr>
+<td>Benign (label=0)</td>
+<td>79.52% (8,906,949 rows)</td>
+</tr>
+<tr>
+<td>Malicious (label=1)</td>
+<td>20.48% (2,294,051 rows)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="feature-sets">Feature sets</h3>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Count</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base features</td>
+<td>30</td>
+<td>LightGBM</td>
+</tr>
+<tr>
+<td>Behavioral extras</td>
+<td>9</td>
+<td>BERT, ResidualMLP</td>
+</tr>
+<tr>
+<td><strong>Total model features</strong></td>
+<td><strong>39</strong></td>
+<td>BERT, MLP</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>1</td>
+<td>Target only</td>
+</tr>
+</tbody>
+</table>
+<p><em>The 9 behavioral features were added later for BERT and MLP.
+LightGBM stayed on the original 30 — it was already fast and strong on
+those, and the mismatch gives the ensemble a bit more
+diversity.</em></p>
+<hr />
+<h2 id="environment-configuration">Environment &amp; Configuration</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device</td>
+<td>CUDA (GPU)</td>
+</tr>
+<tr>
+<td>Training split</td>
+<td>60% train / 20% val / 20% test (stratified)</td>
+</tr>
+<tr>
+<td>Test set size</td>
+<td><strong>2,240,200 rows</strong></td>
+</tr>
+<tr>
+<td>Inference chunk size</td>
+<td>1,000,000 rows</td>
+</tr>
+<tr>
+<td>Torch batch size</td>
+<td>8,192</td>
+</tr>
+<tr>
+<td>Random seed</td>
+<td>42</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="pipeline-overview">Pipeline Overview</h2>
+<pre><code>final_processed_df0.csv (53 cols)
+        │
+        ▼  Section 0: Adaptive labeling
+df_labeled_optimized.csv (39 features + label)
+        │
+        ▼  Build z (dtype optimization)
+        │
+        ├── Section 1: Tabular-BERT  (39 features)
+        ├── Section 2: ResidualMLP   (39 features)
+        └── Section 3: LightGBM      (30 features)
+        │
+        ▼  Section 4: Ensemble (val-learned weights)
+        │
+        ▼  Section 5: Chunked inference (11.2M rows)
+predictions_all_11M.parquet</code></pre>
+<hr />
+<h2 id="section-0-labeling">Section 0 — Labeling</h2>
+<p><strong>Purpose:</strong> Assign binary <code>label</code> (0=benign,
+1=malicious) to every row using rules + Isolation Forest anomaly
+scoring.</p>
+<h3 id="labeling-results">Labeling results</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rows processed</td>
+<td>11,201,000</td>
+</tr>
+<tr>
+<td>Invalid timestamps dropped</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Malicious rate after labeling</td>
+<td><strong>20.48%</strong></td>
+</tr>
+<tr>
+<td>Contamination (Isolation Forest)</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>Static threshold</td>
+<td>4753.88</td>
+</tr>
+<tr>
+<td>Blend ratio</td>
+<td>0.70</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rule-hit-counts-rows-can-match-multiple-rules">Rule hit counts
+(rows can match multiple rules)</h3>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Hits</th>
+<th>% of corpus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>regex</td>
+<td>1,405,265</td>
+<td>12.55%</td>
+</tr>
+<tr>
+<td>critical</td>
+<td>1,644,538</td>
+<td>14.68%</td>
+</tr>
+<tr>
+<td>moderate</td>
+<td>32</td>
+<td>0.00%</td>
+</tr>
+<tr>
+<td>anomaly</td>
+<td>11,402</td>
+<td>0.10%</td>
+</tr>
+<tr>
+<td>post_put</td>
+<td>10,528</td>
+<td>0.09%</td>
+</tr>
+<tr>
+<td>status404</td>
+<td>6</td>
+<td>0.00%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Output:</strong> <code>df_labeled_optimized.csv</code> saved
+to <code>/content/</code></p>
+<hr />
+<h2 id="section-1-tabular-bert">Section 1 — Tabular-BERT</h2>
+<p><strong>Architecture:</strong> Transformer treating each of 39
+features as a token<br />
+<strong>Training:</strong> 15 epochs (completed all 15; best val loss at
+epoch 15)<br />
+<strong>Threshold (val F1):</strong> 0.783</p>
+<h3 id="test-set-metrics-2240200-rows">Test-set metrics (2,240,200
+rows)</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROC-AUC</td>
+<td><strong>0.9952</strong></td>
+</tr>
+<tr>
+<td>PR-AUC</td>
+<td><strong>0.9768</strong></td>
+</tr>
+<tr>
+<td>Average Precision</td>
+<td>0.9767</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td>98.13%</td>
+</tr>
+<tr>
+<td>Malicious Precision</td>
+<td>0.9331</td>
+</tr>
+<tr>
+<td>Malicious Recall</td>
+<td><strong>0.9789</strong></td>
+</tr>
+<tr>
+<td>Malicious F1</td>
+<td><strong>0.9555</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="latency-test-set">Latency (test set)</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total inference time</td>
+<td>86.04 s</td>
+</tr>
+<tr>
+<td>Per-sample latency</td>
+<td><strong>0.0384 ms</strong></td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>26,037 samples/sec</td>
+</tr>
+</tbody>
+</table>
+<h3 id="confusion-matrix-test-set">Confusion matrix (test set)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Pred Benign</th>
+<th>Pred Malicious</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>True Benign</strong></td>
+<td>1,749,147 (TN)</td>
+<td>32,243 (FP)</td>
+</tr>
+<tr>
+<td><strong>True Malicious</strong></td>
+<td>9,681 (FN)</td>
+<td>449,129 (TP)</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="images/bert_roc_pr_cm.png"
+alt="Tabular-BERT ROC, PR, and Confusion Matrix" />
+<figcaption aria-hidden="true">Tabular-BERT ROC, PR, and Confusion
+Matrix</figcaption>
+</figure>
+<hr />
+<h2 id="section-2-residualmlp">Section 2 — ResidualMLP</h2>
+<p><strong>Architecture:</strong> Stacked residual MLP blocks on 39
+features<br />
+<strong>Training:</strong> Early stopped at epoch 4 (patience=3)<br />
+<strong>Threshold (val F1):</strong> 0.728</p>
+<h3 id="test-set-metrics">Test-set metrics</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROC-AUC</td>
+<td><strong>0.9952</strong></td>
+</tr>
+<tr>
+<td>PR-AUC</td>
+<td><strong>0.9765</strong></td>
+</tr>
+<tr>
+<td>Average Precision</td>
+<td>0.9765</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td>98.12%</td>
+</tr>
+<tr>
+<td>Malicious Precision</td>
+<td>0.9326</td>
+</tr>
+<tr>
+<td>Malicious Recall</td>
+<td><strong>0.9791</strong></td>
+</tr>
+<tr>
+<td>Malicious F1</td>
+<td><strong>0.9553</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="latency-test-set-1">Latency (test set)</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total inference time</td>
+<td>40.15 s</td>
+</tr>
+<tr>
+<td>Per-sample latency</td>
+<td><strong>0.0179 ms</strong></td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>55,790 samples/sec</td>
+</tr>
+</tbody>
+</table>
+<h3 id="confusion-matrix-test-set-1">Confusion matrix (test set)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Pred Benign</th>
+<th>Pred Malicious</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>True Benign</strong></td>
+<td>1,748,969 (TN)</td>
+<td>32,421 (FP)</td>
+</tr>
+<tr>
+<td><strong>True Malicious</strong></td>
+<td>9,589 (FN)</td>
+<td>449,221 (TP)</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="images/mlp_roc_pr_cm.png"
+alt="ResidualMLP ROC, PR, and Confusion Matrix" />
+<figcaption aria-hidden="true">ResidualMLP ROC, PR, and Confusion
+Matrix</figcaption>
+</figure>
+<hr />
+<h2 id="section-3-lightgbm">Section 3 — LightGBM</h2>
+<p><strong>Features:</strong> 30 base tabular features only<br />
+<strong>Training:</strong> 500 estimators (best iteration: 500)<br />
+<strong>Threshold (val F1):</strong> 0.059</p>
+<h3 id="test-set-metrics-1">Test-set metrics</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROC-AUC</td>
+<td><strong>0.9927</strong></td>
+</tr>
+<tr>
+<td>PR-AUC</td>
+<td><strong>0.9655</strong></td>
+</tr>
+<tr>
+<td>Average Precision</td>
+<td>0.9655</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td>97.25%</td>
+</tr>
+<tr>
+<td>Malicious Precision</td>
+<td>0.9168</td>
+</tr>
+<tr>
+<td>Malicious Recall</td>
+<td>0.9519</td>
+</tr>
+<tr>
+<td>Malicious F1</td>
+<td><strong>0.9340</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="latency-test-set-2">Latency (test set)</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total inference time</td>
+<td>9.69 s</td>
+</tr>
+<tr>
+<td>Per-sample latency</td>
+<td><strong>0.0043 ms</strong></td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td><strong>231,107 samples/sec</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="confusion-matrix-test-set-2">Confusion matrix (test set)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Pred Benign</th>
+<th>Pred Malicious</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>True Benign</strong></td>
+<td>1,741,843 (TN)</td>
+<td>39,547 (FP)</td>
+</tr>
+<tr>
+<td><strong>True Malicious</strong></td>
+<td>22,069 (FN)</td>
+<td>436,741 (TP)</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="images/lgbm_roc_pr_cm.png"
+alt="LightGBM ROC, PR, and Confusion Matrix" />
+<figcaption aria-hidden="true">LightGBM ROC, PR, and Confusion
+Matrix</figcaption>
+</figure>
+<hr />
+<h2 id="section-4-ensemble">Section 4 — Ensemble</h2>
+<p><strong>Formula:</strong>
+<code>ens_proba = W_LGBM × p_lgbm + W_BERT × p_bert + W_MLP × p_mlp</code><br />
+<strong>Weights learned on validation F1:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LightGBM</td>
+<td>0.333</td>
+</tr>
+<tr>
+<td>Tabular-BERT</td>
+<td>0.333</td>
+</tr>
+<tr>
+<td>ResidualMLP</td>
+<td>0.333</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ensemble threshold (val F1):</strong> 0.481<br />
+<strong>Combine latency:</strong> 0.000002 ms/sample (probability
+blending only)</p>
+<h3 id="test-set-metrics-2240200-rows-all-models-aligned">Test-set
+metrics (2,240,200 rows, all models aligned)</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROC-AUC</td>
+<td><strong>0.9942</strong></td>
+</tr>
+<tr>
+<td>PR-AUC</td>
+<td><strong>0.9711</strong></td>
+</tr>
+<tr>
+<td>Average Precision</td>
+<td>0.9711</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td>98.11%</td>
+</tr>
+<tr>
+<td>Malicious Precision</td>
+<td>0.9299</td>
+</tr>
+<tr>
+<td>Malicious Recall</td>
+<td><strong>0.9815</strong></td>
+</tr>
+<tr>
+<td>Malicious F1</td>
+<td><strong>0.9550</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="confusion-matrix-test-set-3">Confusion matrix (test set)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Pred Benign</th>
+<th>Pred Malicious</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>True Benign</strong></td>
+<td>1,747,544 (TN)</td>
+<td>33,846 (FP)</td>
+</tr>
+<tr>
+<td><strong>True Malicious</strong></td>
+<td>8,488 (FN)</td>
+<td>450,322 (TP)</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="images/ensemble_roc_pr_cm.png"
+alt="Ensemble ROC, PR, and Confusion Matrix" />
+<figcaption aria-hidden="true">Ensemble ROC, PR, and Confusion
+Matrix</figcaption>
+</figure>
+<hr />
+<h2 id="master-comparison-dashboard">Master Comparison Dashboard</h2>
+<p>Side-by-side comparison of all four models on the <strong>same test
+set</strong>.</p>
+<h3 id="summary-table">Summary table</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 10%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 14%" />
+<col style="width: 17%" />
+<col style="width: 13%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>ROC-AUC</th>
+<th>PR-AUC</th>
+<th>Mal-F1</th>
+<th>Mal-Recall</th>
+<th>Mal-Precision</th>
+<th>Threshold</th>
+<th>Latency (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LightGBM</td>
+<td>0.9927</td>
+<td>0.9655</td>
+<td>0.9340</td>
+<td>0.9519</td>
+<td>0.9168</td>
+<td>0.0591</td>
+<td><strong>0.0043</strong></td>
+</tr>
+<tr>
+<td>Tabular-BERT</td>
+<td><strong>0.9952</strong></td>
+<td><strong>0.9768</strong></td>
+<td><strong>0.9555</strong></td>
+<td>0.9789</td>
+<td>0.9331</td>
+<td>0.7833</td>
+<td>0.0384</td>
+</tr>
+<tr>
+<td>ResidualMLP</td>
+<td><strong>0.9952</strong></td>
+<td>0.9765</td>
+<td>0.9553</td>
+<td><strong>0.9791</strong></td>
+<td>0.9326</td>
+<td>0.7276</td>
+<td>0.0179</td>
+</tr>
+<tr>
+<td><strong>Ensemble</strong></td>
+<td>0.9942</td>
+<td>0.9711</td>
+<td>0.9550</td>
+<td><strong>0.9815</strong></td>
+<td>0.9299</td>
+<td>0.4808</td>
+<td>~0.0000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Saved to:</strong>
+<code>/content/full_dataset_predictions/model_comparison_full_corpus.csv</code></p>
+<h3 id="confusion-matrices-all-models-test-set">Confusion matrices — all
+models (test set)</h3>
+<figure>
+<img src="images/dashboard_confusion_matrices_2x2.png"
+alt="Dashboard: 2×2 Confusion Matrices for LightGBM, BERT, MLP, Ensemble" />
+<figcaption aria-hidden="true">Dashboard: 2×2 Confusion Matrices for
+LightGBM, BERT, MLP, Ensemble</figcaption>
+</figure>
+<h3 id="roc-pr-curves-overlay">ROC &amp; PR curves — overlay</h3>
+<figure>
+<img src="images/dashboard_roc_pr_overlay.png"
+alt="Dashboard: ROC and PR curves for all models" />
+<figcaption aria-hidden="true">Dashboard: ROC and PR curves for all
+models</figcaption>
+</figure>
+<h3 id="latency-comparison">Latency comparison</h3>
+<figure>
+<img src="images/dashboard_latency_bar.png"
+alt="Dashboard: Per-sample inference latency bar chart" />
+<figcaption aria-hidden="true">Dashboard: Per-sample inference latency
+bar chart</figcaption>
+</figure>
+<hr />
+<h2 id="section-5-full-corpus-scoring-11.2m">Section 5 — Full Corpus
+Scoring (11.2M)</h2>
+<p><strong>Purpose:</strong> Score every row in the dataset (not just
+the test split) and measure production-scale ensemble performance.</p>
+<h3 id="chunked-inference">Chunked inference</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chunk size</td>
+<td>1,000,000 rows</td>
+</tr>
+<tr>
+<td>Total shards</td>
+<td>12 (11 × 1M + 1 × 201k)</td>
+</tr>
+<tr>
+<td>Rows processed</td>
+<td><strong>11,201,000</strong></td>
+</tr>
+<tr>
+<td>Predicted malicious</td>
+<td>2,418,540 (21.59%)</td>
+</tr>
+<tr>
+<td>True malicious (labeled)</td>
+<td>2,294,051 (20.48%)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="full-corpus-ensemble-metrics-all-11.2m-rows">Full corpus
+ensemble metrics (all 11.2M rows)</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROC-AUC</td>
+<td><strong>0.9944</strong></td>
+</tr>
+<tr>
+<td>PR-AUC</td>
+<td><strong>0.9721</strong></td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td>98.12%</td>
+</tr>
+<tr>
+<td>Malicious Precision</td>
+<td>0.9307</td>
+</tr>
+<tr>
+<td>Malicious Recall</td>
+<td><strong>0.9812</strong></td>
+</tr>
+<tr>
+<td>Malicious F1</td>
+<td><strong>0.9553</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="confusion-matrix-full-11.2m-corpus-ensemble-only">Confusion
+matrix (full 11.2M corpus — ensemble only)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Pred Benign</th>
+<th>Pred Malicious</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>True Benign</strong></td>
+<td>8,739,498 (TN)</td>
+<td>167,451 (FP)</td>
+</tr>
+<tr>
+<td><strong>True Malicious</strong></td>
+<td>43,128 (FN)</td>
+<td>2,250,923 (TP)</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="images/corpus_ensemble_confusion_matrix.png"
+alt="Full 11.2M Corpus Ensemble Confusion Matrix" />
+<figcaption aria-hidden="true">Full 11.2M Corpus Ensemble Confusion
+Matrix</figcaption>
+</figure>
+<p><strong>Merged output:</strong>
+<code>/content/full_dataset_predictions/predictions_all_11M.parquet</code>
+(11,201,000 rows × 6 columns)</p>
+<p>Prediction columns: <code>ens_proba</code>, <code>ens_pred</code>,
+<code>lgbm_proba</code>, <code>bert_proba</code>,
+<code>mlp_proba</code>, <code>label</code></p>
+<hr />
+<h2 id="latency-summary">Latency Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Per-sample (ms)</th>
+<th>Throughput (samples/sec)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LightGBM</td>
+<td><strong>0.0043</strong></td>
+<td><strong>231,107</strong></td>
+<td>Fastest; 30 features</td>
+</tr>
+<tr>
+<td>ResidualMLP</td>
+<td>0.0179</td>
+<td>55,790</td>
+<td>4.2× slower than LGBM</td>
+</tr>
+<tr>
+<td>Tabular-BERT</td>
+<td>0.0384</td>
+<td>26,037</td>
+<td>Slowest deep model</td>
+</tr>
+<tr>
+<td>Ensemble blend</td>
+<td>~0.0000</td>
+<td>N/A</td>
+<td>Only weighted sum of probabilities</td>
+</tr>
+</tbody>
+</table>
+<p><em>Latency measured on the 2.24M-row test set during training
+cells.</em></p>
+<hr />
+<h2 id="saved-artifacts">Saved Artifacts</h2>
+<table>
+<colgroup>
+<col style="width: 62%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tabular-BERT model</td>
+<td><code>models_comb_sa/TabularBERT_model.pt</code></td>
+</tr>
+<tr>
+<td>ResidualMLP model</td>
+<td><code>models_comb_sa/ResidualMLP_model.pt</code></td>
+</tr>
+<tr>
+<td>LightGBM calibrator</td>
+<td><code>models_comb_sa/LightGBM_200k_calibrated.pkl</code></td>
+</tr>
+<tr>
+<td>Ensemble metadata</td>
+<td><code>models_comb_sa/ensemble_meta.pkl</code></td>
+</tr>
+<tr>
+<td>Labeled cache</td>
+<td><code>df_labeled_optimized.csv</code></td>
+</tr>
+<tr>
+<td>Comparison CSV</td>
+<td><code>full_dataset_predictions/model_comparison_full_corpus.csv</code></td>
+</tr>
+<tr>
+<td>Full predictions</td>
+<td><code>full_dataset_predictions/predictions_all_11M.parquet</code></td>
+</tr>
+<tr>
+<td>Prediction shards</td>
+<td><code>full_dataset_predictions/pred_shard_*.parquet</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="key-findings">Key Findings</h2>
+<ol type="1">
+<li><strong>Full-corpus training succeeded</strong> on 11.2M rows with
+~20.5% malicious class.</li>
+<li><strong>Deep models (BERT, MLP)</strong> achieved the highest
+ROC-AUC (0.9952) and malicious F1 (~0.955).</li>
+<li><strong>LightGBM</strong> is dramatically faster (0.0043 ms/sample)
+but slightly lower recall (95.19% vs ~98%).</li>
+<li><strong>Ensemble</strong> achieved the <strong>highest malicious
+recall</strong> on both test set (98.15%) and full corpus (98.12%) by
+blending all three models with equal weights.</li>
+<li><strong>False negatives are low</strong> across all models: Ensemble
+missed only <strong>8,488</strong> malicious rows on test set and
+<strong>43,128</strong> on the full corpus.</li>
+<li><strong>Chunked inference</strong> processed all 11.2M rows in ~12
+shards without row-count mismatch.</li>
+</ol>
+<hr />
+<h2 id="glossary">Glossary</h2>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 60%" />
+</colgroup>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corpus</strong></td>
+<td>The entire 11.2M-row dataset</td>
+</tr>
+<tr>
+<td><strong>Test set</strong></td>
+<td>20% holdout (~2.24M rows) used for model evaluation during
+training</td>
+</tr>
+<tr>
+<td><strong>Corpus metrics</strong></td>
+<td>Ensemble performance measured on all 11.2M scored rows</td>
+</tr>
+<tr>
+<td><strong>TN / FP / FN / TP</strong></td>
+<td>True Negative / False Positive / False Negative / True Positive</td>
+</tr>
+<tr>
+<td><strong>Mal-F1</strong></td>
+<td>F1-score for the malicious (positive) class</td>
+</tr>
+<tr>
+<td><strong>Threshold</strong></td>
+<td>Probability cutoff above which a row is classified as malicious</td>
+</tr>
+<tr>
+<td><strong>Chunked inference</strong></td>
+<td>Scoring the file in batches (1M rows) to limit RAM usage</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

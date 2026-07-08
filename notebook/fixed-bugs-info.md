@@ -11,7 +11,7 @@ Author: **Prashant**
 - **Problem:** `ts` was commented out but still used when saving the scaler → `NameError` at runtime.
 - **Fix:** Uncommented `ts = time.strftime(...)` and save to `models_comb_sa/scaler_{ts}.pkl`.
 - **Cell:** classical models save loop
-
+\
 ### 2. Ensemble scaler mismatch
 - **Problem:** LightGBM used `bert_scaler.inverse_transform()` then `lgbm_scaler.transform()`, which caused silent bias.
 - **Fix:** Scale raw test/val features directly: `lgbm_scaler.transform(X_te[LGBM_FEATURES].values)`.
