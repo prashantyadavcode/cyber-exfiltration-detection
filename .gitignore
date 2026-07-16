@@ -4,3 +4,20 @@ datasets
 /notebook/final_processed_df0.csv
 /notebook/output_logs_universal
 /notebook/models_comb_sa
+.venv/
+cyberExfiltrationDetection/.venv/
+test-logs/
+
+# OS junk
+.DS_Store
+**/.DS_Store
+
+# Jupyter checkpoints
+**/.ipynb_checkpoints/
+
+# Python cache
+**/__pycache__/
+*.pyc
+
+# Vendored/bundled library copies (huge, not needed in repo)
+documentation/.pylibs/
