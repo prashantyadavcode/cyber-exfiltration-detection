@@ -1,0 +1,5 @@
+{
+  "pattern": "(?i)\\b(sqlmap|nikto|acunetix|netsparker|arachni|wpscan|masscan|nmap|zmap|dirbuster|gobuster|nessus|openvas|burpsuite|metasploit|grabber|hydra|bruteforce|cracker|hashcat|johntheripper|powershell|cmd\\.exe|wmic|mshta|cscript|wscript|regsvr32|certutil|installutil|msbuild|schtasks|rundll32|psexec|wevtutil|dnscmd|esentutl|forfiles|makecab|expand|bitsadmin|zeus|emotet|mirai|mozi|trickbot|dridex|qbot|agenttesla|rat|keylogger|malware|virus|trojan|worm|spyware|ransomware|rootkit|cryptojack|coinhive|miner|pirate|warez|keygen|crack|torrent|carding|ccdump|spam|spammer|massmailer|bulkmailer|emailharvest|emailcollector)\\b",
+  "flags": 34,
+  "type": "regex"
+}

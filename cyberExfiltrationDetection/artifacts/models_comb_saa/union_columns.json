@@ -1,0 +1,23 @@
+[
+  "timestamp",
+  "log_source",
+  "raw_log",
+  "client_ip",
+  "dest_ip",
+  "method",
+  "url_path",
+  "status",
+  "bytes_out",
+  "bytes_in",
+  "domain",
+  "full_url",
+  "user_agent",
+  "username",
+  "workstation",
+  "process",
+  "command",
+  "referrer",
+  "hour",
+  "log_type",
+  "raw"
+]

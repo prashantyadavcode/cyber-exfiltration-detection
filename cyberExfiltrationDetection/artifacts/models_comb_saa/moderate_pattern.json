@@ -1,0 +1,5 @@
+{
+  "pattern": "(?i)\\b(crawler|bot|spam|phish|bruteforce|cracker|keygen|darkweb|sqlmap|nikto|acunetix|netsparker|arachni|wpscan|masscan|nmap|zmap|dirbuster|gobuster|nessus|openvas|burpsuite|metasploit|fuzz|grabber|hydra|bruter|hashcat|johntheripper|libwww|curl|wget|python\\-requests|urllib|java/|perl|ruby|mechanize|httpclient|http_request|zeus|emotet|mirai|mozi|trickbot|dridex|qbot|agenttesla|rat|keylogger|drug|narcotic|cocaine|heroin|meth|weed|marijuana|cannabis|porno|xxx|sex|adult|erotic|escort|virus|trojan|worm|spyware|rootkit|cryptojack|coinhive|miner|pirate|warez|crack|torrent|carding|ccdump|spammer|massmailer|bulkmailer|emailharvest|emailcollector|powershell|cmd\\.exe|wmic|mshta|cscript|wscript|regsvr32|certutil|installutil|msbuild|schtasks|rundll32|psexec|wevtutil|dnscmd|esentutl|forfiles|makecab|expand|bitsadmin)\\b",
+  "flags": 34,
+  "type": "regex"
+}

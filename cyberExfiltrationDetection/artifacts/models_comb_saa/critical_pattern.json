@@ -1,0 +1,5 @@
+{
+  "pattern": "(?i)\\b(porn|terrorist|childporn|pedo|bad|isis|malware|ransomware|paedo|rape|molest|prostitut|traffick|explosive|weapon|alqaeda|neo-nazi|nazism)\\b",
+  "flags": 34,
+  "type": "regex"
+}

@@ -1,0 +1,21 @@
+[Unit]
+Description=Cyber Exfiltration Detection (Streamlit)
+After=network.target
+
+[Service]
+Type=simple
+User=__APP_USER__
+WorkingDirectory=__REPO_DIR__
+Environment=PYTHONUNBUFFERED=1
+Environment=DEEP_ENSEMBLE_DEVICE=cpu
+Environment=MODEL_DIR=__REPO_DIR__/artifacts/models_comb_saa
+# Listens on localhost only; nginx exposes it on port 80.
+ExecStart=__REPO_DIR__/.venv/bin/streamlit run Deployment_Inference/utils/app.py \
+  --server.address 127.0.0.1 --server.port 8501 --server.headless true \
+  --server.enableXsrfProtection true --server.enableCORS true \
+  --server.maxUploadSize 2048 --browser.gatherUsageStats false
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
